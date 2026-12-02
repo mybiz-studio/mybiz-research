@@ -1,0 +1,21 @@
+{
+  "name": "mybiz-research",
+  "displayName": "MyBiz Research",
+  "version": "1.0.0",
+  "description": "Evidence-first business & product research suite by MyBiz Studio: orchestrates parallel academic, market, competitor, and community pain research with anti-sycophancy red-teaming, Mom Test validation, JTBD, and willingness-to-pay pricing — saving all outputs directly to your project's docs/ folder.",
+  "author": {
+    "name": "MyBiz Studio",
+    "url": "https://github.com/mybiz-studio"
+  },
+  "homepage": "https://github.com/mybiz-studio/mybiz-research",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mybiz-studio/mybiz-research.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Lakukan deep research pasar, jurnal ilmiah, kompetitor, dan pain point untuk ide bisnis/produk baru lalu simpan laporannya di docs/research/",
+    "Uji asumsi bisnis dan willingness-to-pay ide produk ini secara kritis (anti-sycophancy) lalu buat rencana validasi 14 hari ala Mom Test",
+    "Audit kompetitor, alasan churn pelanggan (JTBD), dan celah pricing untuk segmen target saya"
+  ]
+}

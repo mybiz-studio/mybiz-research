@@ -1,0 +1,85 @@
+# ==============================================================================
+#  MyBiz Research Universal Installer (Windows PowerShell)
+#  Organization: MyBiz Studio (https://github.com/mybiz-studio)
+#  Repository:   https://github.com/mybiz-studio/mybiz-research
+# ==============================================================================
+
+[CmdletBinding()]
+param (
+    [ValidateSet("global", "project", "")]
+    [string]$Scope = "",
+    [switch]$NonInteractive
+)
+
+$ErrorActionPreference = "Stop"
+$RepoUrl = "https://github.com/mybiz-studio/mybiz-research.git"
+$PluginName = "mybiz-research"
+
+Clear-Host
+Write-Host "============================================================" -ForegroundColor Cyan
+Write-Host "          MyBiz Research — Universal Installer              " -ForegroundColor Cyan
+Write-Host "                 Part of MyBiz Studio                       " -ForegroundColor Cyan
+Write-Host "============================================================" -ForegroundColor Cyan
+Write-Host "Evidence-first Business & Product Research Suite.`n" -ForegroundColor Gray
+
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    Write-Host "Error: Git tidak ditemukan di komputer ini." -ForegroundColor Red
+    Write-Host "Silakan install Git terlebih dahulu: winget install Git.Git`n" -ForegroundColor Yellow
+    exit 1
+}
+
+$choice = $Scope
+if (-not $choice) {
+    if ($NonInteractive) {
+        $choice = "global"
+    } else {
+        Write-Host "Pilih mode instalasi yang Anda inginkan:`n" -ForegroundColor Yellow
+        Write-Host "  [1] Global Installation (Rekomendasi)" -ForegroundColor White
+        Write-Host "      -> Dipasang di: $HOME\.gemini\config\plugins\$PluginName" -ForegroundColor Gray
+        Write-Host "      -> Otomatis aktif di SEMUA project di komputer ini.`n" -ForegroundColor Gray
+
+        Write-Host "  [2] Project-Scoped Installation" -ForegroundColor White
+        Write-Host "      -> Dipasang di: .agents\plugins\$PluginName" -ForegroundColor Gray
+        Write-Host "      -> Hanya aktif di folder project saat ini (bisa di-commit ke Git tim).`n" -ForegroundColor Gray
+
+        $inputChoice = Read-Host "Masukkan pilihan [1 atau 2] (Default: 1)"
+        if ($inputChoice -eq "2") { $choice = "project" } else { $choice = "global" }
+    }
+}
+
+if ($choice -eq "project") {
+    $targetDir = Join-Path (Get-Location) ".agents\plugins\$PluginName"
+    Write-Host "`nMemilih instalasi: Project-Scoped" -ForegroundColor Cyan
+} else {
+    $targetDir = Join-Path $HOME ".gemini\config\plugins\$PluginName"
+    Write-Host "`nMemilih instalasi: Global" -ForegroundColor Cyan
+}
+
+Write-Host "Target direktori: $targetDir" -ForegroundColor Gray
+
+$parentDir = Split-Path -Parent $targetDir
+if (-not (Test-Path $parentDir)) {
+    New-Item -ItemType Directory -Path $parentDir -Force | Out-Null
+}
+
+if (Test-Path "$targetDir\.git") {
+    Write-Host "`nPlugin sudah terpasang. Mengambil pembaruan terbaru (git pull)..." -ForegroundColor Yellow
+    try {
+        git -C $targetDir pull --rebase 2>&1 | Out-Null
+        Write-Host "Berhasil diperbarui ke versi terbaru!" -ForegroundColor Green
+    } catch {
+        Write-Host "Tidak dapat melakukan git pull, menggunakan versi lokal saat ini." -ForegroundColor DarkYellow
+    }
+} elseif (-not (Test-Path $targetDir)) {
+    Write-Host "`nMengunduh $PluginName dari GitHub..." -ForegroundColor Yellow
+    git clone $RepoUrl $targetDir
+    Write-Host "Berhasil di-clone ke: $targetDir" -ForegroundColor Green
+} else {
+    Write-Host "`nDirektori $targetDir sudah ada (bukan git repo). Melewati clone." -ForegroundColor Yellow
+}
+
+Write-Host "`n============================================================" -ForegroundColor Green
+Write-Host "  MyBiz Research Berhasil Terpasang!" -ForegroundColor Green
+Write-Host "============================================================" -ForegroundColor Green
+Write-Host "Silakan Restart / Reload Window Antigravity Anda." -ForegroundColor White
+Write-Host "Repository: https://github.com/mybiz-studio/mybiz-research`n" -ForegroundColor Gray

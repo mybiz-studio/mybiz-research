@@ -1,0 +1,24 @@
+{
+  "name": "mybiz-research",
+  "description": "Evidence-first business & product research suite by MyBiz Studio: multi-agent academic, market, competitor, and community pain discovery with anti-sycophancy red-teaming, JTBD, Mom Test, and willingness-to-pay pricing.",
+  "version": "1.0.0",
+  "author": {
+    "name": "MyBiz Studio",
+    "url": "https://github.com/mybiz-studio"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mybiz-studio",
+    "research",
+    "market-research",
+    "deep-research",
+    "product-discovery",
+    "mom-test",
+    "jtbd",
+    "pricing",
+    "anti-sycophancy",
+    "business-validation"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/"
+}
