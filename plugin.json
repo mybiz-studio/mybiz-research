@@ -12,7 +12,7 @@
     "type": "git",
     "url": "https://github.com/mybiz-studio/mybiz-research.git"
   },
-  "logo": "assets/logo.svg",
+  "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Lakukan deep research pasar, jurnal ilmiah, kompetitor, dan pain point untuk ide bisnis/produk baru lalu simpan laporannya di docs/research/",
     "Uji asumsi bisnis dan willingness-to-pay ide produk ini secara kritis (anti-sycophancy) lalu buat rencana validasi 14 hari ala Mom Test",
