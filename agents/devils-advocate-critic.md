@@ -10,6 +10,7 @@ tools:
   - send_message
   - read_file
   - search_web
+  - call_mcp_tool
   - write_file
   - edit_file
 ---

@@ -33,6 +33,21 @@ Aturan hanya aktif saat menjalankan workflow riset/validasi bisnis (tidak mengga
 - Pemisahan label `[Fakta Ilmiah / Jurnal]`, `[Data Pasar / Komunitas]`, dan `[Estimasi / Hipotesis]`
 - Output otomatis tersimpan ke `<workspace-root>/docs/research/<topic-slug>/`
 
+### 4. MCP Servers (`mcp_config.json` & `mcp_config.optional.json`)
+- **Core Zero-Auth MCP (`mybiz-research-core` — aktif otomatis via `mcp_config.json`, 0 API key, Python 3.9+ stdlib only):**
+  - `search_academic_papers` — Pencarian jurnal ilmiah di **OpenAlex** (filter tahun, minimum sitasi, open-access)
+  - `verify_doi` — Verifikasi DOI resmi via **Crossref** (anti-halusinasi sitasi)
+  - `search_hackernews` — Mining *pain point* founder/tech di **Hacker News (Algolia API)**
+  - `search_reddit_public` — Pencarian thread komunitas **Reddit** publik (JSON dengan fallback Atom/RSS)
+  - `fetch_webpage_markdown` — Fetch halaman web statis (pricing/docs) ke Markdown bersih dengan proteksi SSRF
+  - *(Catatan Windows: pastikan `python3` tersedia di `PATH`, atau arahkan `command` di `mcp_config.json` lokal ke `python`.)*
+- **Optional Tier 2 BYOK MCPs (`mcp_config.optional.json` — opt-in untuk power user):**
+  Template siap pakai untuk disalin ke `~/.gemini/config/mcp_config.json` jika Anda memiliki API key:
+  - **Exa (`mybiz-exa`)** — *Neural/semantic search* untuk laporan industri & kompetitor serupa
+  - **Firecrawl (`mybiz-firecrawl`)** — Scraping halaman pricing/docs berbasis JS ke Markdown
+  - **Apify (`mybiz-apify`)** — Mining review bintang 1/2 dari **Google Play, App Store, Google Maps, G2, Trustpilot, TikTok** (sangat efektif untuk pasar Indonesia/SEA)
+  - **Tavily (`mybiz-tavily`)** — Real-time web search & content extraction
+
 ---
 
 ## Konvensi Output di Project (`docs/`)

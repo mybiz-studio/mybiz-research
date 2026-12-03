@@ -1,0 +1,43 @@
+{
+  "_comment": "Optional Tier 2 (BYOK / Paid or Free-Tier API Key) MCP servers for power-user research. Copy only the servers you want into your global ~/.gemini/config/mcp_config.json and replace placeholder API keys. Do NOT put unconfigured keys into the plugin's default mcp_config.json.",
+  "mcpServers": {
+    "mybiz-exa": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "exa-mcp-server"
+      ],
+      "env": {
+        "EXA_API_KEY": "YOUR_EXA_API_KEY"
+      }
+    },
+    "mybiz-firecrawl": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "firecrawl-mcp"
+      ],
+      "env": {
+        "FIRECRAWL_API_KEY": "YOUR_FIRECRAWL_API_KEY"
+      }
+    },
+    "mybiz-apify": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    },
+    "mybiz-tavily": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.tavily.com/mcp/?tavilyApiKey=YOUR_TAVILY_API_KEY"
+      ]
+    }
+  }
+}

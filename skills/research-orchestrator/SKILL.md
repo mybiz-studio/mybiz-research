@@ -28,6 +28,9 @@ Orchestrates a **5-phase evidence-first research pipeline** combining academic l
      - `market-research` — narrow TAM/SAM/SOM, competitor matrix, or fund/vendor diligence
      - `deep-research` — standalone technical/SOTA long-form report + JSONL evidence ledger & Python verifiers (`skills/deep-research/scripts/`)
    - **Validation & business diagnostics:** `product-lens`, `jobs-to-be-done`, `mom-test`, `monetizing-innovation`
+5. **MCP Tooling Stack:**
+   - **Bundled Zero-Auth MCP (`mybiz-research-core`, active by default):** `search_academic_papers` (OpenAlex), `verify_doi` (Crossref), `search_hackernews` (HN Algolia), `search_reddit_public` (Reddit JSON/RSS), `fetch_webpage_markdown` (SSRF-safe static HTML→Markdown).
+   - **Optional Tier 2 BYOK MCPs (`mcp_config.optional.json`):** If configured in the user's environment, automatically leverage Exa (semantic search), Firecrawl (JS-rendered pricing/docs scraping), Apify (Play Store, App Store, Google Maps, G2, Trustpilot, TikTok reviews), or Tavily.
 
 ---
 
@@ -109,7 +112,7 @@ If `sources.jsonl` and `evidence.jsonl` were populated in full mode, also run cl
 Verify before responding to the user:
 - [ ] All outputs are saved inside `OUTPUT_DIR` (project's `docs/research/<topic-slug>/` when in a workspace).
 - [ ] Automated report & citation checks (`validate_report.py`, `verify_citations.py`) passed with zero critical errors.
-- [ ] Every academic citation includes real Author, Year, Title, Venue, and verifiable URL/DOI.
+- [ ] Every academic citation includes real Author, Year, Title, Venue, and verifiable URL/DOI (spot-check DOIs with `verify_doi` MCP tool when available).
 - [ ] User assumptions were explicitly tested and challenged where evidence disagrees.
 - [ ] Missing local/private data is explicitly labeled as unavailable rather than invented.
 - [ ] Summarize key takeaways concisely in chat and link directly to `OUTPUT_DIR/report.md`.
