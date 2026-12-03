@@ -76,23 +76,107 @@ Jika dipanggil tanpa project/workspace aktif, output otomatis *fallback* ke `~/.
 
 ## Instalasi
 
-### Linux / macOS / WSL / Git Bash
+### Prasyarat
+- **Git** (untuk clone & update otomatis)
+- **Python 3.9+** (`python3` di macOS/Linux atau `python` di Windows) — dibutuhkan untuk MCP core (`mybiz-research-core`) dan skrip verifikasi `deep-research`. Tidak perlu `pip install`.
+
+---
+
+### Pilih Mode Instalasi: Global vs Project-Scoped
+
+| Aspek | **Global Installation** *(Rekomendasi)* | **Project-Scoped Installation** |
+| :--- | :--- | :--- |
+| **Lokasi Folder** | `~/.gemini/config/plugins/mybiz-research` | `<folder-project-anda>/.agents/plugins/mybiz-research` |
+| **Aktif di Mana?** | Otomatis aktif di **SEMUA** project di komputer Anda | Hanya aktif saat membuka **1 project** tersebut |
+| **Cocok untuk** | Pemakaian pribadi (cukup install sekali) | Repo tim (ingin semua anggota tim memakai plugin yang sama) |
+| **Ikut Git Project?** | Tidak (tersimpan di home directory lokal) | Opsional (bisa di-commit atau masuk `.gitignore`) |
+| **Perlu `cd` ke project dulu?** | **Tidak** (bisa dijalankan dari folder mana saja) | **Wajib `cd` ke root folder project Anda dulu** |
+
+> **Bingung pilih yang mana?** Pilih **Global** kalau untuk pemakaian sendiri — cukup install 1 kali dan langsung bisa dipakai di semua workspace.
+
+---
+
+### Opsi 1 — Instalasi Interaktif (Dipandu Pilihan `[1]` / `[2]`)
+
+Jalankan perintah di bawah, lalu ketik `1` (Global) atau `2` (Project-Scoped) saat diminta:
+
+**macOS / Linux / WSL / Git Bash:**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/mybiz-studio/mybiz-research/main/install.sh | bash
-# Atau non-interaktif (global / project):
-curl -fsSL https://raw.githubusercontent.com/mybiz-studio/mybiz-research/main/install.sh | bash -s -- global --non-interactive
 ```
 
-### Windows (PowerShell)
+**Windows (PowerShell):**
 ```powershell
 irm https://raw.githubusercontent.com/mybiz-studio/mybiz-research/main/install.ps1 | iex
 ```
 
-Pilih mode:
-- **[1] Global** → `~/.gemini/config/plugins/mybiz-research` (aktif di semua project)
-- **[2] Project-Scoped** → `.agents/plugins/mybiz-research` (khusus repo project saat ini)
+---
 
-Setelah terpasang, **restart / reload** Antigravity agar plugin muncul di halaman Customizations.
+### Opsi 2 — Langsung Install Mode **Global** (Tanpa Prompt)
+
+Bisa dijalankan dari folder mana saja. Plugin dipasang ke `~/.gemini/config/plugins/mybiz-research`:
+
+**macOS / Linux / WSL / Git Bash:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/mybiz-studio/mybiz-research/main/install.sh | bash -s -- global
+```
+
+**Windows (PowerShell):**
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/mybiz-studio/mybiz-research/main/install.ps1))) -Scope global -NonInteractive
+```
+
+---
+
+### Opsi 3 — Langsung Install Mode **Project-Scoped** (Khusus 1 Project)
+
+**Penting:** pindah (`cd`) dulu ke root folder project target Anda, baru jalankan installer. Plugin dipasang ke `<project-anda>/.agents/plugins/mybiz-research`:
+
+**macOS / Linux / WSL / Git Bash:**
+```bash
+cd /path/ke/project-anda
+curl -fsSL https://raw.githubusercontent.com/mybiz-studio/mybiz-research/main/install.sh | bash -s -- project
+```
+
+**Windows (PowerShell):**
+```powershell
+cd C:\path\ke\project-anda
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/mybiz-studio/mybiz-research/main/install.ps1))) -Scope project -NonInteractive
+```
+
+---
+
+### Verifikasi Setelah Terpasang
+
+1. **Reload / buka ulang** Antigravity jika plugin belum langsung muncul.
+2. Buka halaman **Customizations → Plugins** — pastikan **MyBiz Research** aktif.
+3. Buka **Additional Options (`...`) → MCP Servers** — pastikan `mybiz-research-core` berstatus terhubung (5 tools: `search_academic_papers`, `verify_doi`, `search_hackernews`, `search_reddit_public`, `fetch_webpage_markdown`).
+
+---
+
+### Mengaktifkan MCP Opsional Tier 2 (Exa, Firecrawl, Apify, Tavily)
+
+MCP Tier 2 bersifat **opsional** dan butuh API key masing-masing. Untuk mengaktifkannya:
+1. Buka file [mcp_config.optional.json](./mcp_config.optional.json).
+2. Salin **hanya** blok server yang ingin Anda pakai ke konfigurasi global Anda di `~/.gemini/config/mcp_config.json`.
+3. Ganti placeholder `YOUR_*_API_KEY` dengan API key asli Anda.
+
+---
+
+### Update & Uninstall
+
+**Update ke versi terbaru** (jalankan ulang installer dengan mode yang sama, atau `git pull` langsung):
+```bash
+# Jika install Global:
+git -C ~/.gemini/config/plugins/mybiz-research pull --rebase
+
+# Jika install Project-Scoped (jalankan dari root project):
+git -C .agents/plugins/mybiz-research pull --rebase
+```
+
+**Uninstall:**
+- **Global:** Hapus melalui halaman **Customizations → Plugins → MyBiz Research** di Antigravity, atau jalankan `rm -rf ~/.gemini/config/plugins/mybiz-research`.
+- **Project-Scoped:** Jalankan `rm -rf .agents/plugins/mybiz-research` di root project Anda.
 
 ---
 

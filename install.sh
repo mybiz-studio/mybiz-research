@@ -66,9 +66,13 @@ if [ -z "$SCOPE" ]; then
         SCOPE="global"
         echo -e "${YELLOW}Mode non-interaktif terdeteksi — menggunakan default: Global Installation.${NC}"
     else
-        echo -e "${YELLOW}Pilih mode instalasi:\n${NC}"
-        echo -e "  [1] Global Installation (~/.gemini/config/plugins/${PLUGIN_NAME})"
-        echo -e "  [2] Project-Scoped Installation (.agents/plugins/${PLUGIN_NAME})\n"
+        echo -e "${YELLOW}Pilih mode instalasi yang Anda inginkan:\n${NC}"
+        echo -e "  [1] Global Installation (Rekomendasi — install 1x untuk SEMUA project)"
+        echo -e "${GRAY}      -> Lokasi: $HOME/.gemini/config/plugins/${PLUGIN_NAME}${NC}"
+        echo -e "${GRAY}      -> Otomatis aktif di semua workspace/project di komputer ini.\n${NC}"
+        echo -e "  [2] Project-Scoped Installation (Khusus 1 project / repo tim)"
+        echo -e "${GRAY}      -> Lokasi: $(pwd)/.agents/plugins/${PLUGIN_NAME}${NC}"
+        echo -e "${GRAY}      -> Hanya aktif di folder project saat ini: $(pwd)\n${NC}"
         if read -r -p "Masukkan pilihan [1 atau 2] (Default: 1): " INPUT_CHOICE </dev/tty; then
             if [ "$INPUT_CHOICE" = "2" ]; then SCOPE="project"; else SCOPE="global"; fi
         else
@@ -79,9 +83,14 @@ fi
 
 if [ "$SCOPE" = "project" ]; then
     TARGET_DIR="$(pwd)/.agents/plugins/${PLUGIN_NAME}"
+    SCOPE_LABEL="Project-Scoped (khusus project: $(pwd))"
 else
     TARGET_DIR="$HOME/.gemini/config/plugins/${PLUGIN_NAME}"
+    SCOPE_LABEL="Global (aktif di semua project)"
 fi
+
+echo -e "\n${CYAN}Mode   :${NC} $SCOPE_LABEL"
+echo -e "${CYAN}Target :${NC} $TARGET_DIR"
 
 mkdir -p "$(dirname "$TARGET_DIR")"
 
@@ -103,5 +112,9 @@ fi
 echo -e "\n${GREEN}============================================================${NC}"
 echo -e "${GREEN}  MyBiz Research Berhasil Terpasang!${NC}"
 echo -e "${GREEN}============================================================${NC}"
-echo -e "Silakan Restart / Reload Window Antigravity Anda."
+echo -e "Mode   : $SCOPE_LABEL"
+echo -e "Lokasi : $TARGET_DIR"
+echo -e "\nLangkah selanjutnya:"
+echo -e "  1. Reload / Restart Antigravity jika plugin belum langsung muncul."
+echo -e "  2. Cek Customizations -> Plugins (MyBiz Research) & MCP Servers (mybiz-research-core)."
 echo -e "${GRAY}Repository: https://github.com/mybiz-studio/mybiz-research${NC}\n"

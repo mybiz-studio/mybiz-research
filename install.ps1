@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 #  MyBiz Research Universal Installer (Windows PowerShell)
 #  Organization: MyBiz Studio (https://github.com/mybiz-studio)
 #  Repository:   https://github.com/mybiz-studio/mybiz-research
@@ -34,13 +34,14 @@ if (-not $choice) {
         $choice = "global"
     } else {
         Write-Host "Pilih mode instalasi yang Anda inginkan:`n" -ForegroundColor Yellow
-        Write-Host "  [1] Global Installation (Rekomendasi)" -ForegroundColor White
-        Write-Host "      -> Dipasang di: $HOME\.gemini\config\plugins\$PluginName" -ForegroundColor Gray
-        Write-Host "      -> Otomatis aktif di SEMUA project di komputer ini.`n" -ForegroundColor Gray
+        Write-Host "  [1] Global Installation (Rekomendasi - install 1x untuk SEMUA project)" -ForegroundColor White
+        Write-Host "      -> Lokasi: $HOME\.gemini\config\plugins\$PluginName" -ForegroundColor Gray
+        Write-Host "      -> Otomatis aktif di semua workspace/project di komputer ini.`n" -ForegroundColor Gray
 
-        Write-Host "  [2] Project-Scoped Installation" -ForegroundColor White
-        Write-Host "      -> Dipasang di: .agents\plugins\$PluginName" -ForegroundColor Gray
-        Write-Host "      -> Hanya aktif di folder project saat ini (bisa di-commit ke Git tim).`n" -ForegroundColor Gray
+        $currentDir = (Get-Location).Path
+        Write-Host "  [2] Project-Scoped Installation (Khusus 1 project / repo tim)" -ForegroundColor White
+        Write-Host "      -> Lokasi: $currentDir\.agents\plugins\$PluginName" -ForegroundColor Gray
+        Write-Host "      -> Hanya aktif di folder project saat ini: $currentDir`n" -ForegroundColor Gray
 
         $inputChoice = Read-Host "Masukkan pilihan [1 atau 2] (Default: 1)"
         if ($inputChoice -eq "2") { $choice = "project" } else { $choice = "global" }
@@ -96,5 +97,9 @@ if (Test-Path "$targetDir\.git") {
 Write-Host "`n============================================================" -ForegroundColor Green
 Write-Host "  MyBiz Research Berhasil Terpasang!" -ForegroundColor Green
 Write-Host "============================================================" -ForegroundColor Green
-Write-Host "Silakan Restart / Reload Window Antigravity Anda." -ForegroundColor White
+Write-Host "Mode   : $choice" -ForegroundColor White
+Write-Host "Lokasi : $targetDir" -ForegroundColor Gray
+Write-Host "`nLangkah selanjutnya:" -ForegroundColor White
+Write-Host "  1. Reload / Restart Antigravity jika plugin belum langsung muncul." -ForegroundColor Gray
+Write-Host "  2. Cek Customizations -> Plugins (MyBiz Research) & MCP Servers (mybiz-research-core)." -ForegroundColor Gray
 Write-Host "Repository: https://github.com/mybiz-studio/mybiz-research`n" -ForegroundColor Gray
