@@ -175,8 +175,29 @@ git -C .agents/plugins/mybiz-research pull --rebase
 ```
 
 **Uninstall:**
-- **Global:** Hapus melalui halaman **Customizations → Plugins → MyBiz Research** di Antigravity, atau jalankan `rm -rf ~/.gemini/config/plugins/mybiz-research`.
+- **Global:**
+  ```bash
+  # Cara resmi (menghapus file & membersihkan registry)
+  agy plugin uninstall mybiz-research
+
+  # Jika perintah di atas menjawab "not found" (plugin dipasang via git clone), hapus foldernya langsung:
+  rm -rf ~/.gemini/config/plugins/mybiz-research
+  ```
+  Alternatif lewat UI: **Customizations → Plugins → MyBiz Research → ⋮ → Uninstall**.
 - **Project-Scoped:** Jalankan `rm -rf .agents/plugins/mybiz-research` di root project Anda.
+- **Nonaktifkan sementara (tanpa menghapus file):** `agy plugin disable mybiz-research` (aktifkan lagi dengan `agy plugin enable mybiz-research`).
+
+Verifikasi dengan `agy plugin list`.
+
+---
+
+### Troubleshooting: Plugin Project-Scoped Tidak Muncul
+
+Menurut [dokumentasi Antigravity](https://antigravity.google/docs/plugins?tab=ide), plugin project-scoped hanya dibaca dari `.agents/plugins/` di **root workspace yang dibuka**. Jika tidak muncul:
+1. Pastikan folder yang dibuka di Antigravity adalah **tepat** folder project tempat `.agents/plugins/mybiz-research` berada (bukan folder induk atau subfolder).
+2. **Quit penuh** Antigravity (Cmd+Q / tutup semua jendela), lalu buka lagi — reload biasa kadang belum cukup.
+3. Cek validitas plugin: `agy plugin validate --strict .agents/plugins/mybiz-research`.
+4. Jika masih belum muncul, gunakan **Install Global** (Opsi 2) — jalur ini yang paling andal.
 
 ---
 
