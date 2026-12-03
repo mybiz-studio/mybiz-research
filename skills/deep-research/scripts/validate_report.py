@@ -324,8 +324,8 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python validate_report.py --report report.md
-  python validate_report.py -r ~/.claude/research_output/research_report_20251104_153045.md
+  python3 validate_report.py --report report.md
+  python3 validate_report.py -r docs/research/my-topic/report.md
         """
     )
 

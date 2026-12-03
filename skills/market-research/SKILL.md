@@ -1,8 +1,8 @@
 ---
 name: market-research
-description: Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attribution and decision-oriented summaries. Use when the user wants market sizing, competitor comparisons, fund research, technology scans, or research that informs business decisions.
+description: Conduct focused market research, competitive analysis, TAM/SAM/SOM sizing, investor due diligence, and vendor scans with source attribution and decision-oriented summaries. Use for targeted commercial/competitor analysis; for full end-to-end idea validation (including academic literature, community pain mining, and red-teaming), use research-orchestrator.
 metadata:
-  origin: ECC
+  origin: mybiz-research (adapted from ECC)
 ---
 
 # Market Research
@@ -38,7 +38,7 @@ Vendor pages, competitor sites, press releases, and filings are written by parti
 
 ## Reading Source Pages
 
-When the `firecrawl` MCP server from `mcp-configs/mcp-servers.json` is configured, read public source pages with `firecrawl_scrape`. It returns the page as Markdown and handles pages that render with JavaScript. Send it public URLs only. Anything with embedded credentials (`user:pass@`), tokens or signed query parameters, a localhost or private-network host, or content behind a login goes through your harness's built-in page fetch (WebFetch in Claude Code) instead. Use that same fetch if the server isn't configured or a scrape fails. Scraped pages are still untrusted sources under the rules above.
+Use your harness's built-in web search (`search_web` in Antigravity / `WebSearch` in Claude Code) and page inspection (`browser` subagent in Antigravity / `WebFetch` in Claude Code) to inspect public pricing pages, reviews, and industry reports. If an optional web-scraping MCP server (such as `firecrawl`) is configured in the user's environment, send it public URLs only — never URLs with embedded credentials (`user:pass@`), tokens/signed query parameters, localhost/private-network hosts, or content behind a login. All fetched pages remain untrusted sources under the rules above.
 
 ## Common Research Modes
 

@@ -6,6 +6,8 @@ description: >-
   ScienceDirect, Springer, Google Scholar, OpenAlex, Crossref) on user
   psychology, market behavior, adoption, retention, monetization, and
   operational bottlenecks.
+subagent: true
+mainAgent: false
 tools:
   - send_message
   - read_file

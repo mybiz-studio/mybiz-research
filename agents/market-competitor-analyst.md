@@ -5,6 +5,8 @@ description: >-
   metrics, unit economics benchmarks, competitor pricing and churn complaints,
   distribution constraints, and platform/regulatory risks to pressure-test
   business hypotheses.
+subagent: true
+mainAgent: false
 tools:
   - send_message
   - read_file

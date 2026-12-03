@@ -24,8 +24,8 @@ Extract 3-4 key quantitative findings for dashboard display at top.
 
 Use Python script:
 ```bash
-cd ~/.claude/skills/deep-research
-python scripts/md_to_html.py [markdown_report_path]
+# Run from the plugin's skills/deep-research directory (or pass the full script path)
+python3 <plugin-dir>/skills/deep-research/scripts/md_to_html.py [markdown_report_path]
 ```
 
 **Script outputs two parts:**

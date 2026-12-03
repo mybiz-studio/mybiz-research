@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Use when the user needs multi-source research with citation tracking, evidence persistence, and structured report generation. Triggers on "deep research", "comprehensive analysis", "research report", "compare X vs Y", "analyze trends", or "state of the art". Not for simple lookups, debugging, or questions answerable with 1-2 searches.
+description: Long-form technical/topic deep-research engine with JSONL citation tracking (`sources.jsonl`, `evidence.jsonl`, `claims.jsonl`) and automated Python verification scripts (`validate_report.py`, `verify_citations.py`). Use for standalone state-of-the-art technical reviews, technology comparisons, or when invoked as the evidence-ledger backend by `research-orchestrator`. For end-to-end business/product idea validation with red-teaming and Mom Test planning, start with `research-orchestrator`. Not for simple lookups or debugging.
 ---
 
 # Deep Research
@@ -17,7 +17,7 @@ Deliver citation-tracked research reports through a structured pipeline with evi
 
 ```
 Request Analysis
-+-- Simple lookup? --> STOP: Use WebSearch
++-- Simple lookup? --> STOP: Use built-in web search (`search_web` / `WebSearch`)
 +-- Debugging? --> STOP: Use standard tools
 +-- Complex analysis needed? --> CONTINUE
 
@@ -64,10 +64,12 @@ Mode Selection
 - Report structure: [report_template.md](./templates/report_template.md)
 - HTML styling: [mckinsey_report_template.html](./templates/mckinsey_report_template.html)
 
-**Scripts:**
-- `python scripts/validate_report.py --report [path]`
-- `python scripts/verify_citations.py --report [path]`
-- `python scripts/md_to_html.py [markdown_path]`
+**Scripts (Python 3.9+ stdlib only):**
+- `python3 scripts/citation_manager.py init-run --out-dir [dir] --query "[q]" --mode [mode]`
+- `python3 scripts/evidence_store.py add --json '[...]' --dir [dir]`
+- `python3 scripts/validate_report.py --report [path]`
+- `python3 scripts/verify_citations.py --report [path]`
+- `python3 scripts/md_to_html.py [markdown_path]` (optional HTML export)
 
 ---
 
@@ -84,13 +86,12 @@ Mode Selection
 - Methodology Appendix
 
 **Output files (default to `<workspace-root>/docs/research/<topic-slug>/`, or `~/.gemini/antigravity/scratch/docs/research/<topic-slug>/` if no workspace is active):**
-- Markdown (primary source of truth)
+- `report.md` (primary source of truth)
 - `sources.jsonl` — stable source registry with canonical IDs
 - `evidence.jsonl` — append-only evidence store with quotes and locators
 - `claims.jsonl` — atomic claim ledger with support status
 - `run_manifest.json` — query, mode, assumptions, provider config
-- HTML (McKinsey style, auto-opened)
-- PDF (professional print, auto-opened)
+- Optional exports (only when requested by user): `report.html` (McKinsey style), `report.pdf` (via WeasyPrint)
 
 **Quality standards:**
 - 10+ sources, 3+ per major claim (cluster-independent, not just count)

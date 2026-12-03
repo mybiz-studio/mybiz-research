@@ -81,10 +81,10 @@ Use the returned year for all date-filtered queries and recency checks. Do NOT a
 - For scraping: `search "URL" -m scrape --json`
 - Run via Bash tool: `search "query" --json -c 10`
 
-**Fallback: WebSearch (if search-cli fails or is unavailable)**
-- Built-in Claude web search, no setup required
-- Parameters: `query` (required), optional `allowed_domains`, `blocked_domains`
-- Use when: search-cli returns errors, rate-limited, or for domain-restricted queries
+**Primary / Default: Built-in Web Search (`search_web` in Antigravity, `WebSearch` in Claude Code)**
+- Built-in web search, no extra setup required
+- Use `search-cli` if installed and configured for multi-provider aggregation (`Brave`, `Serper`, `Exa`, `Jina`, `Firecrawl`)
+- Fall back immediately to built-in `search_web` / `WebSearch` if `search-cli` is not installed, returns errors, or is rate-limited
 
 **Optional: Exa MCP (if configured, for semantic/neural search)**
 - Tool name: `mcp__Exa__exa_search`
@@ -178,13 +178,11 @@ As results arrive:
 - Prioritize high-credibility sources (>80) for core claims
 
 **Techniques:**
-- Use search-cli for all searches (primary tool, multi-provider)
-- Fall back to WebSearch if search-cli fails or is rate-limited
-- Use WebFetch for deep dives into specific sources (secondary)
-- Use Exa search (via WebSearch with type="neural") for semantic exploration
-- Use Grep/Read for local documentation
-- Execute code for computational analysis (when needed)
-- Use Task tool to spawn parallel retrieval agents (3-5 agents)
+- Use built-in web search (`search_web` in Antigravity / `WebSearch` in Claude Code), or `search-cli` when installed and configured
+- Use the `browser` subagent (Antigravity) or `WebFetch` (Claude Code) for deep dives into specific sources
+- Use `read_file` / local search for project documentation
+- Execute Python verification scripts (`citation_manager.py`, `evidence_store.py`, `validate_report.py`, `verify_citations.py`) via `run_command`
+- Spawn parallel retrieval subagents (`invoke_subagent` / `Task`) for breadth and speed
 
 **Output:** Organized information repository with source tracking, credibility scores, and coverage map
 

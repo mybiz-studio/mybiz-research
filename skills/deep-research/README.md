@@ -1,15 +1,11 @@
-# Deep Research Skill for Claude Code
+# Deep Research Skill (Bundled in `mybiz-research`)
 
-Enterprise-grade research engine for Claude Code. Produces citation-backed reports with source credibility scoring, multi-provider search, and automated validation.
+Evidence-first research engine bundled in `mybiz-research`. Produces citation-backed reports with source credibility scoring, JSONL evidence ledgers (`sources.jsonl`, `evidence.jsonl`, `claims.jsonl`), and automated validation.
 
 ## Installation
 
-```bash
-# Clone into Claude Code skills directory
-git clone https://github.com/199-biotechnologies/claude-deep-research-skill.git ~/.claude/skills/deep-research
-```
-
-No additional dependencies required for basic usage.
+Included automatically when you install [`mybiz-research`](../../README.md).
+No additional Python packages required for core usage (Python 3.9+ standard library only).
 
 ### Optional: search-cli (multi-provider search)
 
@@ -53,10 +49,10 @@ Key features:
 
 ## Output
 
-Reports saved to `~/Documents/[Topic]_Research_[Date]/`:
-- Markdown (primary source of truth)
-- HTML (McKinsey-style, auto-opened in browser)
-- PDF (professional print via WeasyPrint)
+Reports default to `<workspace-root>/docs/research/<topic-slug>/` (or `~/.gemini/antigravity/scratch/docs/research/<topic-slug>/` when no workspace is open):
+- `report.md` (primary source of truth)
+- `sources.jsonl`, `evidence.jsonl`, `claims.jsonl`, `run_manifest.json` (evidence & claim ledger)
+- Optional exports when requested: `report.html` (McKinsey-style), `report.pdf` (via WeasyPrint)
 
 Reports >18K words auto-continue via recursive agent spawning with context preservation.
 
@@ -73,9 +69,9 @@ Reports >18K words auto-continue via recursive agent spawning with context prese
 
 | Tool | Priority | Setup |
 |------|----------|-------|
-| search-cli | **Primary** — all searches go here first | `brew install search-cli` + API keys |
-| WebSearch | Fallback — if search-cli fails or rate-limited | None (built-in) |
-| Exa MCP | Optional — semantic/neural search alongside search-cli | MCP config |
+| Built-in web search (`search_web` / `WebSearch`) | **Default** — works out of the box | None (built-in) |
+| `search-cli` | Optional — multi-provider aggregation | `brew install search-cli` + API keys |
+| Exa MCP | Optional — semantic/neural search | MCP config |
 
 ## Architecture
 

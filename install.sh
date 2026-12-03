@@ -29,13 +29,52 @@ if ! command -v git >/dev/null 2>&1; then
     exit 1
 fi
 
-SCOPE="${1:-}"
+SCOPE=""
+NON_INTERACTIVE=false
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        global|project)
+            SCOPE="$1"
+            ;;
+        --scope)
+            shift
+            SCOPE="${1:-}"
+            ;;
+        --non-interactive|-y)
+            NON_INTERACTIVE=true
+            ;;
+        -h|--help)
+            echo "Usage: $0 [global|project] [--non-interactive|-y]"
+            exit 0
+            ;;
+        *)
+            echo -e "${RED}Error: Argumen tidak dikenali: '$1'. Gunakan 'global' atau 'project'.${NC}"
+            exit 1
+            ;;
+    esac
+    shift
+done
+
+if [ -n "$SCOPE" ] && [ "$SCOPE" != "global" ] && [ "$SCOPE" != "project" ]; then
+    echo -e "${RED}Error: Scope tidak valid: '$SCOPE'. Gunakan 'global' atau 'project'.${NC}"
+    exit 1
+fi
+
 if [ -z "$SCOPE" ]; then
-    echo -e "${YELLOW}Pilih mode instalasi:\n${NC}"
-    echo -e "  [1] Global Installation (~/.gemini/config/plugins/${PLUGIN_NAME})"
-    echo -e "  [2] Project-Scoped Installation (.agents/plugins/${PLUGIN_NAME})\n"
-    read -p "Masukkan pilihan [1 atau 2] (Default: 1): " INPUT_CHOICE
-    if [ "$INPUT_CHOICE" = "2" ]; then SCOPE="project"; else SCOPE="global"; fi
+    if [ "$NON_INTERACTIVE" = true ] || [ ! -r /dev/tty ]; then
+        SCOPE="global"
+        echo -e "${YELLOW}Mode non-interaktif terdeteksi — menggunakan default: Global Installation.${NC}"
+    else
+        echo -e "${YELLOW}Pilih mode instalasi:\n${NC}"
+        echo -e "  [1] Global Installation (~/.gemini/config/plugins/${PLUGIN_NAME})"
+        echo -e "  [2] Project-Scoped Installation (.agents/plugins/${PLUGIN_NAME})\n"
+        if read -r -p "Masukkan pilihan [1 atau 2] (Default: 1): " INPUT_CHOICE </dev/tty; then
+            if [ "$INPUT_CHOICE" = "2" ]; then SCOPE="project"; else SCOPE="global"; fi
+        else
+            SCOPE="global"
+        fi
+    fi
 fi
 
 if [ "$SCOPE" = "project" ]; then
@@ -48,8 +87,11 @@ mkdir -p "$(dirname "$TARGET_DIR")"
 
 if [ -d "$TARGET_DIR/.git" ]; then
     echo -e "\n${YELLOW}Memperbarui ${PLUGIN_NAME} (git pull)...${NC}"
-    git -C "$TARGET_DIR" pull --rebase || true
-    echo -e "${GREEN}Berhasil diperbarui!${NC}"
+    if git -C "$TARGET_DIR" pull --rebase; then
+        echo -e "${GREEN}Berhasil diperbarui!${NC}"
+    else
+        echo -e "${YELLOW}Peringatan: git pull gagal (mungkin offline atau ada perubahan lokal). Menggunakan versi lokal saat ini.${NC}"
+    fi
 elif [ ! -d "$TARGET_DIR" ]; then
     echo -e "\n${YELLOW}Mengunduh ${PLUGIN_NAME} dari GitHub...${NC}"
     git clone "$REPO_URL" "$TARGET_DIR"

@@ -4,6 +4,8 @@ description: >-
   Adversarial red-team critic and business strategist that runs Pre-Mortems,
   unit economics stress-tests, and Product Lens / Monetizing Innovation / Mom
   Test diagnostics to tear down weak ideas and prevent sycophantic validation.
+subagent: true
+mainAgent: false
 tools:
   - send_message
   - read_file

@@ -1,13 +1,15 @@
 ---
 name: research-orchestrator
 description: >-
-  Multi-agent deep research and business/product idea validation orchestrator
-  from MyBiz Studio with strict anti-sycophancy, academic journal grounding,
-  market/competitor auditing, community pain mining, and Mom Test validation
-  planning. Works for any business or product vertical (SaaS, mobile app,
-  marketplace, commerce, agency, consumer, or offline/hybrid business) and
-  saves all artifacts to the active project's docs/research/<topic-slug>/
-  directory.
+  Primary entry point for end-to-end multi-agent business/product research and
+  idea validation from MyBiz Studio. Orchestrates 5 phases (Framing, Parallel
+  Academic/Market/Community Retrieval, Anti-Sycophancy Red-Teaming, Synthesis
+  with 14-day Mom Test plan, and automated citation/report Quality Gate) across
+  any vertical (SaaS, mobile, marketplace, commerce, agency, consumer, or
+  offline/hybrid) and saves all artifacts to docs/research/<topic-slug>/. Use
+  this by default for idea validation or comprehensive business research; use
+  research-ops for quick fact checks, market-research for narrow competitor/TAM
+  memos, or deep-research for standalone technical SOTA reviews.
 ---
 
 # MyBiz Research Orchestrator
@@ -19,9 +21,13 @@ Orchestrates a **5-phase evidence-first research pipeline** combining academic l
 1. **Domain-Agnostic & Studio-Ready:** Designed as Phase 1 of the **MyBiz Studio** lifecycle (`docs/research/` → `docs/validation/` → `docs/strategy/` → `docs/product/`). Never assume SaaS unless the user's brief is specifically SaaS.
 2. **Anti-Sycophancy First:** Actively pressure-test the user's hypotheses (target segment, willingness-to-pay, geography wedge, monetization model). Never validate weak unit economics to sound encouraging.
 3. **Epistemic Separation:** Tag major claims as `[Fakta Ilmiah / Jurnal]`, `[Data Pasar / Komunitas]`, or `[Estimasi / Hipotesis]`. Never fabricate citations or numbers.
-4. **Bundled Skill Stack:**
-   - Research rigor: `deep-research`, `research-ops`, `market-research`
-   - Validation & business rigor: `product-lens`, `jobs-to-be-done`, `mom-test`, `monetizing-innovation`
+4. **Bundled Skill Stack & Routing:**
+   - **Primary orchestrator (this skill):** Full end-to-end business/product idea validation & multi-lane research.
+   - **Narrower sub-modes (use directly when full 5-phase validation is overkill):**
+     - `research-ops` — fast fact-checking & lightweight triage
+     - `market-research` — narrow TAM/SAM/SOM, competitor matrix, or fund/vendor diligence
+     - `deep-research` — standalone technical/SOTA long-form report + JSONL evidence ledger & Python verifiers (`skills/deep-research/scripts/`)
+   - **Validation & business diagnostics:** `product-lens`, `jobs-to-be-done`, `mom-test`, `monetizing-innovation`
 
 ---
 
@@ -52,8 +58,14 @@ docs/research/<topic-slug>/
 
 ### Phase 1: Framing & Hypothesis Extraction
 1. Create `OUTPUT_DIR/notes/`.
-2. Extract the user's explicit and implicit assumptions into testable hypotheses (e.g., **H1** Segment monetization/WTP, **H2** GTM geography/channel, **H3** Business model feasibility). Do not accept them blindly.
-3. Define scope boundaries, comparison benchmarks (adjacent niches or alternatives), and target language (match the user's language, e.g. Indonesian or English).
+2. *(Full / evidence-ledger mode)* Initialize the verifiable JSONL ledger using the bundled Python script (Python 3.9+ stdlib only):
+   ```bash
+   python3 <plugin-dir>/skills/deep-research/scripts/citation_manager.py init-run \
+     --out-dir "$OUTPUT_DIR" --query "<research-question>" --mode deep
+   ```
+   *(Skip for quick mode where only `notes/` + `report.md` are needed.)*
+3. Extract the user's explicit and implicit assumptions into testable hypotheses (e.g., **H1** Segment monetization/WTP, **H2** GTM geography/channel, **H3** Business model feasibility). Do not accept them blindly.
+4. Define scope boundaries, comparison benchmarks (adjacent niches or alternatives), and target language (match the user's language, e.g. Indonesian or English).
 
 ### Phase 2: Parallel Retrieval (3 Research Lanes)
 Launch the 3 specialist research subagents **in parallel** (using the plugin's bundled agents in `agents/`, or `TypeName: "self"` with their exact instructions if an agent type is unavailable):
@@ -87,8 +99,16 @@ Invoke **`research-report-synthesizer`** to merge `notes/01..04` into `OUTPUT_DI
 - Complete Bibliography / References.
 
 ### Phase 5: Quality Gate Before Delivery
+Run automated checks on `OUTPUT_DIR/report.md` (using the bundled Python 3.9+ scripts in `skills/deep-research/scripts/`):
+```bash
+python3 <plugin-dir>/skills/deep-research/scripts/validate_report.py --report "$OUTPUT_DIR/report.md"
+python3 <plugin-dir>/skills/deep-research/scripts/verify_citations.py --report "$OUTPUT_DIR/report.md"
+```
+If `sources.jsonl` and `evidence.jsonl` were populated in full mode, also run claim extraction & verification (`extract_claims.py` + `verify_claim_support.py`). Fix any broken citations, placeholders, or structural failures before delivery.
+
 Verify before responding to the user:
 - [ ] All outputs are saved inside `OUTPUT_DIR` (project's `docs/research/<topic-slug>/` when in a workspace).
+- [ ] Automated report & citation checks (`validate_report.py`, `verify_citations.py`) passed with zero critical errors.
 - [ ] Every academic citation includes real Author, Year, Title, Venue, and verifiable URL/DOI.
 - [ ] User assumptions were explicitly tested and challenged where evidence disagrees.
 - [ ] Missing local/private data is explicitly labeled as unavailable rather than invented.

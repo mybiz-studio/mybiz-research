@@ -1,25 +1,24 @@
 ---
 name: research-ops
-description: Evidence-first current-state research workflow for ECC. Use when the user wants fresh facts, comparisons, enrichment, or a recommendation built from current public evidence and any supplied local context.
+description: Lightweight evidence-first research triage and current-state lookup workflow. Use for quick fact-checking, incorporating user-supplied evidence into a fresh recommendation, or deciding if a recurring lookup should become a monitor. Escalates to market-research, deep-research, or research-orchestrator when heavier multi-source synthesis is required.
 metadata:
-  origin: ECC
+  origin: mybiz-research (adapted from ECC)
 ---
 
 # Research Ops
 
 Use this when the user asks to research something current, compare options, enrich people or companies, or turn repeated lookups into a monitored workflow.
 
-This is the operator wrapper around the repo's research stack. It is not a replacement for `deep-research`, `exa-search`, or `market-research`; it tells you when and how to use them together.
+This is the lightweight triage wrapper around `mybiz-research`'s research stack. It is not a replacement for `research-orchestrator`, `deep-research`, or `market-research`; it picks the lightest useful evidence path first and tells you when to escalate.
 
 ## Skill Stack
 
-Pull these ECC-native skills into the workflow when relevant:
+Pull these bundled `mybiz-research` skills into the workflow when relevant:
 
-- `exa-search` for fast current-web discovery
-- `deep-research` for multi-source synthesis with citations
-- `market-research` when the end result should be a recommendation or ranked decision
-- `lead-intelligence` when the task is people/company targeting instead of generic research
-- `knowledge-ops` when the result should be stored in durable context afterward
+- Built-in web search (`search_web`) for fast current-web discovery
+- `market-research` when the task is focused competitor comparison, TAM/SAM/SOM sizing, or investor/vendor diligence
+- `deep-research` when strict multi-source synthesis with JSONL citation/claim verification is required
+- `research-orchestrator` when validating a full business/product idea end-to-end (academic + market + community + red-team + 14-day Mom Test plan)
 
 ## When to Use
 
@@ -61,10 +60,10 @@ Choose the right lane before searching:
 
 ### 3. Take the lightest useful evidence path first
 
-- use `exa-search` for fast discovery
-- escalate to `deep-research` when synthesis or multiple sources matter
-- use `market-research` when the outcome should end in a recommendation
-- hand off to `lead-intelligence` when the real ask is target ranking or warm-path discovery
+- use built-in web search (`search_web`) for fast discovery and fact-checking
+- escalate to `market-research` when the outcome is a focused commercial comparison or sizing memo
+- escalate to `deep-research` when multi-source synthesis and JSONL claim verification matter
+- escalate to `research-orchestrator` for full business/product idea validation with adversarial red-teaming
 
 ### 4. Report with explicit evidence boundaries
 

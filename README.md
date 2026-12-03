@@ -2,7 +2,7 @@
 
 > **Part of [MyBiz Studio](https://github.com/mybiz-studio)** — Modular AI Agent Plugins for End-to-End Business & Product Building.
 
-`mybiz-research` adalah plugin riset & validasi bisnis/produk berbasis bukti (*evidence-first*) untuk **Antigravity** (dan kompatibel dengan Claude Code). Plugin ini dirancang sebagai **Tahap 1** ekosistem **MyBiz Studio** — tidak terbatas pada SaaS, bisa digunakan untuk aplikasi mobile, marketplace, commerce, agency, produk digital, maupun bisnis konvensional/hybrid.
+`mybiz-research` adalah plugin riset & validasi bisnis/produk berbasis bukti (*evidence-first*) untuk **Antigravity** (dengan seluruh 8 `skills/` juga kompatibel di Claude Code; catatan: allowlist `tools:` pada `agents/*.md` menggunakan nama tool native Antigravity). Plugin ini dirancang sebagai **Tahap 1** ekosistem **MyBiz Studio** — tidak terbatas pada SaaS, bisa digunakan untuk aplikasi mobile, marketplace, commerce, agency, produk digital, maupun bisnis konvensional/hybrid.
 
 Semua hasil riset otomatis disimpan di folder **`docs/research/<topic-slug>/`** di dalam project tempat plugin dipanggil (agar menjadi *single source of truth* yang siap dilanjutkan ke tahap bisnis berikutnya).
 
@@ -11,10 +11,10 @@ Semua hasil riset otomatis disimpan di folder **`docs/research/<topic-slug>/`** 
 ## Apa yang Ada di Dalam Plugin Ini?
 
 ### 1. 8 Skills Terintegrasi (`skills/`)
-- **`research-orchestrator`** — Koordinator utama workflow 5 fase (*Framing → Parallel Retrieval → Adversarial Red-Teaming → Synthesis → Quality Gate*)
-- **`deep-research`** — Pipeline riset multi-sumber dengan registry sumber (`sources.jsonl`), bukti (`evidence.jsonl`), dan verifikasi klaim (`claims.jsonl`)
-- **`market-research`** — Riset pasar, audit kompetitor, dan *downside/contrarian analysis*
-- **`research-ops`** — Disiplin *evidence-first* yang memisahkan fakta bersumber, inferensi, dan rekomendasi
+- **`research-orchestrator`** *(Entry Point Utama)* — Koordinator workflow 5 fase (*Framing → Parallel Retrieval → Adversarial Red-Teaming → Synthesis → Automated Quality Gate*) dengan verifikasi otomatis (`validate_report.py` & `verify_citations.py`)
+- **`deep-research`** *(Sub-Mode / Evidence Backend)* — Pipeline riset teknis/SOTA jangka panjang dengan registry sumber (`sources.jsonl`), bukti (`evidence.jsonl`), verifikasi klaim (`claims.jsonl`), dan skrip Python 3.9+ stdlib
+- **`market-research`** *(Sub-Mode Komersial)* — Riset pasar terfokus (TAM/SAM/SOM), audit kompetitor, uji tuntas investor/vendor, dan *downside/contrarian analysis*
+- **`research-ops`** *(Sub-Mode Triage Cepat)* — Fact-checking cepat & pemisahan fakta bersumber, inferensi, dan rekomendasi sebelum eskalasi ke riset berat
 - **`product-lens`** — 4 diagnostik produk ala YC (*Product Diagnostic, Founder Review, User Journey Audit, ICE Prioritization*)
 - **`jobs-to-be-done`** — Analisis alasan pelanggan menyewa atau berhenti berlangganan (*churn*)
 - **`mom-test`** — Kerangka validasi non-leading untuk memisahkan *Fake Pain* vs *Real Pain*
@@ -64,6 +64,8 @@ Jika dipanggil tanpa project/workspace aktif, output otomatis *fallback* ke `~/.
 ### Linux / macOS / WSL / Git Bash
 ```bash
 curl -fsSL https://raw.githubusercontent.com/mybiz-studio/mybiz-research/main/install.sh | bash
+# Atau non-interaktif (global / project):
+curl -fsSL https://raw.githubusercontent.com/mybiz-studio/mybiz-research/main/install.sh | bash -s -- global --non-interactive
 ```
 
 ### Windows (PowerShell)

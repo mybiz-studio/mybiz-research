@@ -128,10 +128,10 @@ class ResearchState:
 class ResearchEngine:
     """Main research orchestration engine"""
 
-    def __init__(self, mode: ResearchMode = ResearchMode.STANDARD):
+    def __init__(self, mode: ResearchMode = ResearchMode.STANDARD, output_dir: Optional[Path] = None):
         self.mode = mode
         self.state: Optional[ResearchState] = None
-        self.output_dir = Path.home() / ".claude" / "research_output"
+        self.output_dir = Path(output_dir) if output_dir else (Path.cwd() / "docs" / "research")
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
     def initialize_research(self, query: str) -> ResearchState:
@@ -216,18 +216,18 @@ Use Graph-of-Thoughts: branch into 3-4 potential research paths, evaluate, then 
 Your task: Systematically collect information from multiple sources
 
 ## Execute:
-1. Use WebSearch with iterative query refinement (minimum 10 searches)
-2. Use WebFetch to deep-dive into 5-10 most promising sources
+1. Use built-in web search (`search_web` / `WebSearch`) with iterative query refinement (minimum 10 searches)
+2. Inspect 5-10 most promising primary sources (via `browser` subagent, `WebFetch`, or open APIs)
 3. Extract key passages with metadata
 4. Track information gaps
 5. Follow 2-3 promising tangents
 6. Ensure source diversity (different domains, perspectives)
 
 ## Tools to Use:
-- WebSearch: For current information and broad coverage
-- WebFetch: For detailed extraction from specific URLs
-- Grep/Read: For local documentation if relevant
-- Task: Spawn 2-3 parallel retrieval agents for efficiency
+- Web Search (`search_web` / `WebSearch`): For current information and broad coverage
+- Page Inspection (`browser` subagent / `WebFetch`): For detailed extraction from specific URLs
+- Local File Read (`read_file` / `Read`): For local documentation if relevant
+- Subagents (`invoke_subagent` / `Task`): Spawn 2-3 parallel retrieval agents for efficiency
 
 ## Output:
 Store all sources with metadata. Each source should include:

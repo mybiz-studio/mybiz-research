@@ -13,7 +13,7 @@
 
 ## Output Token Safeguard
 
-**Claude Code default limit:** 32,000 output tokens (~24,000 words total per execution)
+**Output limit guideline:** ~32,000 output tokens (~24,000 words total per execution)
 
 **Practical limits:**
 - Target <=20,000 words total output
@@ -29,11 +29,12 @@
 ### Phase 8.1: Setup
 
 ```bash
-# Create folder: ~/Documents/[TopicName]_Research_[YYYYMMDD]/
-mkdir -p ~/Documents/[folder_name]
+# Default project-local output directory: <workspace-root>/docs/research/<topic-slug>/
+# Fallback (no active workspace): ~/.gemini/antigravity/scratch/docs/research/<topic-slug>/
+mkdir -p docs/research/[topic-slug]
 
-# Initialize markdown file with frontmatter
-# Path: [folder]/research_report_[YYYYMMDD]_[slug].md
+# Primary markdown report path:
+# [OUTPUT_DIR]/report.md
 ```
 
 ### Phase 8.2: Section Generation Loop
@@ -106,17 +107,16 @@ Source identity is stable across edits and continuation. Display numbers are der
 
 ## File Organization
 
-**1. Create dedicated folder:**
-- Location: `~/Documents/[TopicName]_Research_[YYYYMMDD]/`
-- Clean topic name (remove special chars, use underscores)
+**1. Create dedicated folder (following `rules/AGENTS.md`):**
+- Project-local default: `<workspace-root>/docs/research/<topic-slug>/`
+- Explicit user path override: use the user-specified path
+- No-workspace fallback: `~/.gemini/antigravity/scratch/docs/research/<topic-slug>/`
+- Use lowercase kebab-case slugs (e.g., `pos-umkm-fnb`).
 
 **2. File naming convention:**
-All files use same base name:
-- `research_report_20251104_topic_slug.md`
-- `research_report_20251104_topic_slug.html`
-- `research_report_20251104_topic_slug.pdf`
-
-**3. Also save copy to:** `~/.claude/research_output/` (internal tracking)
+- `report.md` (primary source of truth)
+- `sources.jsonl`, `evidence.jsonl`, `claims.jsonl`, `run_manifest.json` (evidence ledger)
+- Optional exports (only when requested): `report.html`, `report.pdf`
 
 ---
 

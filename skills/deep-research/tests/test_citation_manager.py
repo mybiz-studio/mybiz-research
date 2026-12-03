@@ -29,7 +29,8 @@ class TestInitRun(unittest.TestCase):
             self.assertEqual(out['status'], 'ok')
 
             # Manifest exists and has correct fields
-            manifest = json.load(open(os.path.join(d, 'run_manifest.json')))
+            with open(os.path.join(d, 'run_manifest.json')) as mf:
+                manifest = json.load(mf)
             self.assertEqual(manifest['version'], '3.0.0')
             self.assertEqual(manifest['query'], 'test question')
             self.assertEqual(manifest['mode'], 'deep')

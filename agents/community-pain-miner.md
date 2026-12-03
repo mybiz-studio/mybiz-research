@@ -5,6 +5,8 @@ description: >-
   extracts real customer workflows, recurring operational pains, manual
   workarounds, and willingness-to-pay signals from forums, reviews, and user
   communities while separating Fake Pain from Real Pain.
+subagent: true
+mainAgent: false
 tools:
   - send_message
   - read_file

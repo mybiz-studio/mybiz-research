@@ -1,15 +1,15 @@
 ---
 name: product-lens
-description: Validate the why before building through four product diagnostics — a YC-style product diagnostic that produces PRODUCT-BRIEF.md with a go/no-go recommendation, a founder review scoring product-market-fit signals, a user journey audit measuring time-to-value, and ICE feature prioritization. Use when pressure-testing product direction, choosing between features, sanity-checking a launch, or converting a vague idea into a product brief.
+description: Validate the why before building through four product diagnostics — a YC-style product diagnostic that produces a product brief (`docs/research/<topic-slug>/product-brief.md`) with a go/no-go recommendation, a founder review scoring product-market-fit signals, a user journey audit measuring time-to-value, and ICE feature prioritization. Use when pressure-testing product direction, choosing between features, sanity-checking a launch, or converting a vague idea into a product brief.
 metadata:
-  origin: ECC
+  origin: mybiz-research (adapted from ECC)
 ---
 
 # Product Lens — Think Before You Build
 
 This lane owns product diagnosis, not implementation-ready specification writing.
 
-If the user needs a durable PRD-to-SRS or capability-contract artifact, hand off to `product-capability`.
+If the user needs deeper market/customer validation first, pair with `research-orchestrator`, `jobs-to-be-done`, `mom-test`, or `monetizing-innovation`. Save diagnostic outputs under `<workspace-root>/docs/research/<topic-slug>/` per `rules/AGENTS.md`.
 
 ## When to Use
 
@@ -35,9 +35,9 @@ Like YC office hours but automated. Asks the hard questions:
 7. How do you know it's working? (metric, not vibes)
 ```
 
-Output: a `PRODUCT-BRIEF.md` with answers, risks, and a go/no-go recommendation.
+Output: `<workspace-root>/docs/research/<topic-slug>/product-brief.md` with answers, risks, and a go/no-go recommendation.
 
-If the result is "yes, build this," the next lane is `product-capability`, not more founder-theater.
+If the result is "yes, build this," move to concrete validation (`mom-test` / `monetizing-innovation`) or engineering spec/PRD planning, not more founder-theater.
 
 ### Mode 2: Founder Review
 
@@ -86,8 +86,8 @@ All modes output actionable docs, not essays. Every recommendation has a specifi
 
 ## Integration
 
-Pair with:
-- `/browser-qa` to verify the user journey audit findings
-- `/design-system audit` for visual polish assessment
-- `/canary-watch` for post-launch monitoring
-- `product-capability` when the product brief needs to become an implementation-ready capability plan
+Pair with bundled `mybiz-research` skills:
+- `jobs-to-be-done` to diagnose churn and customer switching forces
+- `mom-test` to validate problem assumptions with non-leading customer conversations
+- `monetizing-innovation` to test willingness-to-pay and packaging before building
+- `research-orchestrator` when full academic, market, and red-team validation is needed

@@ -15,7 +15,7 @@ $ErrorActionPreference = "Stop"
 $RepoUrl = "https://github.com/mybiz-studio/mybiz-research.git"
 $PluginName = "mybiz-research"
 
-Clear-Host
+try { Clear-Host } catch {}
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "          MyBiz Research — Universal Installer              " -ForegroundColor Cyan
 Write-Host "                 Part of MyBiz Studio                       " -ForegroundColor Cyan
@@ -64,15 +64,30 @@ if (-not (Test-Path $parentDir)) {
 
 if (Test-Path "$targetDir\.git") {
     Write-Host "`nPlugin sudah terpasang. Mengambil pembaruan terbaru (git pull)..." -ForegroundColor Yellow
+    $prevErrorAction = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     try {
-        git -C $targetDir pull --rebase 2>&1 | Out-Null
-        Write-Host "Berhasil diperbarui ke versi terbaru!" -ForegroundColor Green
-    } catch {
-        Write-Host "Tidak dapat melakukan git pull, menggunakan versi lokal saat ini." -ForegroundColor DarkYellow
+        & git -C $targetDir pull --rebase 2>&1 | Out-Null
+        if ($LASTEXITCODE -eq 0) {
+            Write-Host "Berhasil diperbarui ke versi terbaru!" -ForegroundColor Green
+        } else {
+            Write-Host "Peringatan: git pull gagal (mungkin offline atau ada perubahan lokal). Menggunakan versi lokal saat ini." -ForegroundColor DarkYellow
+        }
+    } finally {
+        $ErrorActionPreference = $prevErrorAction
     }
 } elseif (-not (Test-Path $targetDir)) {
     Write-Host "`nMengunduh $PluginName dari GitHub..." -ForegroundColor Yellow
-    git clone $RepoUrl $targetDir
+    $prevErrorAction = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        & git clone $RepoUrl $targetDir
+        if ($LASTEXITCODE -ne 0) {
+            throw "git clone gagal dengan exit code $LASTEXITCODE"
+        }
+    } finally {
+        $ErrorActionPreference = $prevErrorAction
+    }
     Write-Host "Berhasil di-clone ke: $targetDir" -ForegroundColor Green
 } else {
     Write-Host "`nDirektori $targetDir sudah ada (bukan git repo). Melewati clone." -ForegroundColor Yellow
